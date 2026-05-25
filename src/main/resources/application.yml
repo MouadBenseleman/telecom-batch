@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: telecom-batch
+
+  elasticsearch:
+    uris: http://localhost:9200
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+  batch:
+    job:
+      enabled: false        # empêche le job de tourner au démarrage automatiquement
+    jdbc:
+      initialize-schema: always
+
+  datasource:
+    url: jdbc:h2:mem:batchdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true         # accès console H2 sur http://localhost:8055/h2-console
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+server:
+  port: 8055
+
+logging:
+  level:
+    org.springframework.batch: INFO
+    org.springframework.data.elasticsearch: DEBUG
+    com.example.telecom_batch: DEBUG
