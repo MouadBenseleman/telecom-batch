@@ -24,6 +24,13 @@ public class CdrProcessor implements ItemProcessor<TelecomCall, TelecomCall> {
     }
 
     private double calculateCost(TelecomCall call) {
-        return call.getDuration() * 0.05;
+
+        if ("INTERNATIONAL".equals(call.getType())) {
+            return call.getDuration() * 1.45;
+        } else if ("LOCAL".equals(call.getType())){
+            return call.getDuration() * 1.05;
+        } else {
+            return call.getDuration() * 0.88;
+        }
     }
 }
